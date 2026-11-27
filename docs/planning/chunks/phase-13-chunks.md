@@ -11,20 +11,25 @@ stage_produced: plan
 
 **How this plan is gated (pool Q7).**
 - **Fully specified, strict-scored here:** the pool, SCN-13.0, SCN-13.1 and SCN-13.7.
-- **Outlines, scored here for direction only:** SCN-13.2–13.6. Each fixes a principle, a target and its evidence. **Each is replaced by its own chunk plan, which must reach a separate-checker strict PASS before its text is authored.**
+- **Outlines, scored here for direction only:** SCN-13.2–13.6. Each fixes a principle, a target and its evidence. **Each is replaced by its own chunk plan, which must reach a separate-checker strict PASS before its text is authored.** Each chunk plan is a domain sub-pool under `PLANNING_METHODOLOGY.md`.
+- **Legitimacy conditions for this split:**
+  1. The phase sign-off taken on this plan is **interim**. It authorises SCN-13.0 and SCN-13.1 only.
+  2. Each minor's chunk plan must close at strict before that minor is implemented, and before SCN-13.7.
+  3. The directional score on the outlines, and any combined figure, **authorise nothing**.
 
 **Name-scrub (pool Q6).**
 - **The lint.** ADG-bound text passes the consumer's runnable lint, `scripts/name-scrub-lint.sh` in `cms-pm/hephaestus` (the commit is recorded in each brief). It exits 0 when clean and 1 on any hit, and it was proven against a planted violation. Its term list is private to the consumer and is not reproduced here.
 - **Who runs it.** A reviewer with consumer access runs the lint and records the result.
 - **Evidence.** Evidence is cited as repository, path and commit, and never copied. `H:` citations are **private**, so public readers cannot resolve them, and a reviewer with access verifies them.
 
-**Consumer evidence root.** This is `cms-pm/hephaestus` (private), branch `docs/phase-S-planning`, commit `09731e2`, written `H:<path>`. Paths are relative to `docs/planning/`.
+**Consumer evidence root.** This is `cms-pm/hephaestus` (private), branch `docs/phase-S-planning`, commit `88067f2` (it contains Round 6, execution note E1 and the lint), written `H:<path>`. Paths are relative to `docs/planning/`.
 
 **Publishing controls (consumer R6-D15, pool Q8), applied before every push to a public repository (`cms-pm/ai-dev-governance`, `cms-pm/astaire`):**
 1. `gitleaks` is clean on the commits being pushed.
 2. A grep for the consumer's bench device identifiers is clean. The reviewer takes the identifier list from the consumer's private record.
 3. The name-scrub lint is clean on ADG-bound files.
 4. The accountable human confirms the exact push or PR.
+5. **Commit author metadata** is shown to the human before the first push. Existing ADG history carries an author address that the lint would flag. This predates Phase 13; the human decides whether new commits keep that identity.
 
 ---
 
@@ -44,13 +49,17 @@ stage_produced: plan
 
 ## SCN-13.1: Astaire binary-file tolerance, Astaire v0.6.4, ADG v1.3.2 (patch)
 
-**Ordering.** It may proceed once SCN-13.0-06 passes. It does not wait on any minor.
+**Ordering.**
+- Local preparation is allowed before SCN-13.0-06: branches, uncommitted edits and test runs.
+- **Nothing is merged to `main`, tagged or pushed before SCN-13.0-06 passes.**
+- It does not wait on any minor.
+- *Deviation note (2026-11-27):* that preparation began while SCN-13.0's score was still pending, and is held uncommitted or local under this rule.
 
 - **Scope: Astaire** (`cms-pm/astaire`, branch `fix/scan-skips-binary-files` from `v0.6.3`).
-  - **Scan.** The `ai-dev-governance` collection skips any unreadable file, and any file that holds a NUL byte or fails to decode as UTF-8, logging each skip at INFO. Today the first such file raises `UnicodeDecodeError` and aborts the whole collection scan.
+  - **Scan.** At **both** scan entry points (the pattern-glob loop and the governance-board loop, `_scan_governance_board`), the `ai-dev-governance` collection skips any unreadable file, and any file that holds a NUL byte or fails to decode as UTF-8, logging each skip at INFO. Today the first such file raises `UnicodeDecodeError` and aborts the whole collection scan.
   - **Sync and context.** `src/registry.py` `sync_document` (`:567`) and `_assemble_from_docs` (`:779`) decode lossily, so a registered file that later turns binary no longer crashes sync or context.
   - **Register.** `register_document` (`:182`) stays strict: explicitly registering a binary file is a caller error, and scans now filter such files out. `:692` already guards.
-  - **Tests and release.** Two regression tests, then release v0.6.4.
+  - **Tests and release.** Four regression tests (scan, board scan, sync, context), then release v0.6.4.
 - **Scope: ADG** (branch `SCN-13.1`).
   - Re-pin `astaire` to v0.6.4.
   - Set `VERSION` to `1.3.2`.
@@ -66,7 +75,7 @@ stage_produced: plan
   - each candidate file is read once more at scan;
   - change amplification, cognitive load and unknown-unknowns are low.
 - **Acceptance IDs.**
-  - SCN-13.1-01: both regression tests fail before the fix and pass after it.
+  - SCN-13.1-01: all four regression tests fail before the fix and pass after it.
   - SCN-13.1-02: the Astaire suite is green.
   - SCN-13.1-03: `VERSION` reads `1.3.2`; `governance.yaml`, the example manifest and the three fixtures read `v1.3.2`. The `v` prefix is the convention in YAML, and VERSION carries none.
   - SCN-13.1-04: the release evidence bundle has 0 blocking health findings, and `validate_governance.sh` and `validate_astaire_wiring.sh --root .` pass.
@@ -92,6 +101,8 @@ stage_produced: plan
 4. **Release** per `RELEASE_PROCESS.md`, with the publishing controls. The consumer then re-pins to the released tag and updates its `CLAUDE.md` and `governance.yaml`.
 5. **Stop rule** (pool Q4): see below.
 
+**Risk tier for every outline:** high (proposed). Staffing follows U-13-2, which the human decides before SCN-13.2's chunk plan is scored. This meets Planning Exit Criterion 6 as a proposal; each chunk plan confirms its tier.
+
 **Templated acceptance IDs** (N = 2..6):
 
 | ID | What it checks |
@@ -104,7 +115,7 @@ stage_produced: plan
 | SCN-13.N-06 | The release checklist steps 1–14 have evidence. The tag and GitHub Release exist after the human confirms |
 
 **Stop rule (unified).**
-- **Trigger:** a breaking-change finding at the brief (step 1) or at authoring (step 2), raised by the author or the checker.
+- **Trigger:** a breaking-change finding at the brief (step 1) or at authoring (step 2), raised by the author or the checker, **or** a failed consumer-worktree validation at step 3 (SCN-13.N-03).
 - **Decider:** ADG's accountable human (cms-pm), who decides whether the change is a MAJOR.
 - **Effect:** the minor does not ship, and the sequence pauses. If MAJOR is chosen, it becomes a separate future phase. In the consumer, this is the C11 trigger (R6-D5(c)).
 - **Partial close:** Phase 13 may close with the stopped minor recorded as stopped (SCN-13.7-02).
@@ -128,7 +139,7 @@ stage_produced: plan
   2. A negative control proves that the gate would catch a simulator lacking the fault behaviour.
   3. A simulator PASS never substitutes for the authoritative check. It only spares the irreversible step for the candidates it rejects.
 - **Proposed target.** `core/GATE_DESIGN.md`.
-- **Evidence.** `H:chunks/phase-S/L1-sil-filter.md`: the §Fold-back form and the AC-L1-1 evidence table.
+- **Evidence.** `H:chunks/phase-S/L1-sil-filter.md`: the §Fold-back form, and the **final separate-checker section, "L1 overall: PASS"**, which follows earlier NOT PASSED rounds that the file preserves. The file's header status line is stale (the consumer's R6-D1 refreshes it).
 
 ### SCN-13.4: Minor 3, maker isolation and the adversarial-maker battery
 
@@ -171,11 +182,12 @@ stage_produced: plan
   5. A criterion may declare an external physical-effect predicate with a frozen tolerance band. It is evaluated by an observer outside the maker's write set, counts only once that observer meets its own reliability bar, and is off by default.
 - **Target (retargeted).** A **new** core document, `core/UNATTENDED_PROMOTION.md`, for elements 1–4, plus an **observer contract** (`contracts/physical-observer.schema.json`) for element 5.
   - The L5 fold form names the observer as a contract, which resolves U-13-3 for this minor.
-  - It is a new document because `AUTONOMOUS_DELIVERY_GOVERNANCE.md` explicitly scopes out unattended sufficiency (lines 124–126) and threshold tuning (lines 180–182), and adding the ladder there would amend its scope.
+  - It is a new document because `AUTONOMOUS_DELIVERY_GOVERNANCE.md` explicitly scopes out unattended sufficiency (lines 123–125) and threshold tuning (lines 180–182), each as "a downstream, execution-environment concern", and adding the ladder there would amend its scope.
+  - **The breaking-change check must include** a pointer amendment to those two lines, saying the matters are now covered by `core/UNATTENDED_PROMOTION.md`. The check judges whether that is additive.
 - **Evidence.**
   - `H:chunks/phase-S/L4-unattended.md` (§Fold-back form) and `H:chunks/phase-S/L4-closeout-2026-11-21.md` (the unlock);
   - `H:chunks/phase-S/L5-physical-observer.md` (§Fold-back form) and `H:chunks/phase-S/L5-checker-score-2.md`;
-  - **sticky disagreements:** consumer decision R6-D6 (`H:pool_questions/phase-S-round-06-d67-review.md`) and the consumer gate repository's hardened tally at commit `6da09b7`.
+  - **sticky disagreements:** consumer decision R6-D6 (`H:pool_questions/phase-S-round-06-d67-review.md`) and the hardened tally recorded in `H:phase-S-d67-review-packet.md` §3, consumer gate submodule commit `6da09b7`, which has no public upstream.
 
 ## SCN-13.7: Phase sign-off
 
@@ -187,4 +199,5 @@ stage_produced: plan
 - **Acceptance IDs.**
   - SCN-13.7-01: the human sign-off is recorded.
   - SCN-13.7-02: every SCN-13 acceptance ID has an evidence link, or a recorded stop disposition.
+  - SCN-13.7-03: every minor's chunk plan is closed at strict, or the minor is recorded as stopped (legitimacy condition 2).
 - **Risk tier.** Low.

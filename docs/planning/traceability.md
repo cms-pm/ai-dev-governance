@@ -167,9 +167,9 @@ per `governance.yaml` (SCN-1.1).
 | SCN-13.0-04 | SCN-13.0 | `docs/planning/phase-13-todo.md` | file present | complete |
 | SCN-13.0-05 | SCN-13.0 | Astaire projection | `astaire query --tag phase=13` | pending |
 | SCN-13.0-06 | SCN-13.0 | pool §Ambiguity | separate-checker strict score | pending |
-| SCN-13.1-01 | SCN-13.1 | cms-pm/astaire `tests/test_collections.py` | red-before / green-after run | pending |
+| SCN-13.1-01 | SCN-13.1 | cms-pm/astaire `tests/test_collections.py`, `tests/test_registry.py` | red-before / green-after run | pending |
 | SCN-13.1-02 | SCN-13.1 | cms-pm/astaire `src/collections/ai_dev_governance.py` | `uv run pytest` | pending |
-| SCN-13.1-03 | SCN-13.1 | `VERSION`, `governance.yaml` | diff | pending |
+| SCN-13.1-03 | SCN-13.1 | `VERSION`, `governance.yaml`, `contracts/governance-manifest.example.yaml`, `validation/fixtures/{mvp,prototype,production}/governance.yaml` | diff | pending |
 | SCN-13.1-04 | SCN-13.1 | `docs/releases/v1.3.2/` | release evidence | pending |
 | SCN-13.1-05 | SCN-13.1 | consumer re-pin | consumer `astaire scan` log | pending |
 | SCN-13.1-06 | SCN-13.1 | tags + GitHub Releases | `gh release list` | pending |
@@ -178,25 +178,31 @@ per `governance.yaml` (SCN-1.1).
 | SCN-13.2-03 | SCN-13.2 | per chunk brief | per chunk plan | planned |
 | SCN-13.2-04 | SCN-13.2 | per chunk brief | per chunk plan | planned |
 | SCN-13.2-05 | SCN-13.2 | per chunk brief | per chunk plan | planned |
+| SCN-13.2-06 | SCN-13.2 | release | release checklist evidence | planned |
 | SCN-13.3-01 | SCN-13.3 | per chunk brief | per chunk plan | planned |
 | SCN-13.3-02 | SCN-13.3 | per chunk brief | per chunk plan | planned |
 | SCN-13.3-03 | SCN-13.3 | per chunk brief | per chunk plan | planned |
 | SCN-13.3-04 | SCN-13.3 | per chunk brief | per chunk plan | planned |
 | SCN-13.3-05 | SCN-13.3 | per chunk brief | per chunk plan | planned |
+| SCN-13.3-06 | SCN-13.3 | release | release checklist evidence | planned |
 | SCN-13.4-01 | SCN-13.4 | per chunk brief | per chunk plan | planned |
 | SCN-13.4-02 | SCN-13.4 | per chunk brief | per chunk plan | planned |
 | SCN-13.4-03 | SCN-13.4 | per chunk brief | per chunk plan | planned |
 | SCN-13.4-04 | SCN-13.4 | per chunk brief | per chunk plan | planned |
 | SCN-13.4-05 | SCN-13.4 | per chunk brief | per chunk plan | planned |
+| SCN-13.4-06 | SCN-13.4 | release | release checklist evidence | planned |
 | SCN-13.5-01 | SCN-13.5 | per chunk brief | per chunk plan | planned |
 | SCN-13.5-02 | SCN-13.5 | per chunk brief | per chunk plan | planned |
 | SCN-13.5-03 | SCN-13.5 | per chunk brief | per chunk plan | planned |
 | SCN-13.5-04 | SCN-13.5 | per chunk brief | per chunk plan | planned |
 | SCN-13.5-05 | SCN-13.5 | per chunk brief | per chunk plan | planned |
+| SCN-13.5-06 | SCN-13.5 | release | release checklist evidence | planned |
 | SCN-13.6-01 | SCN-13.6 | per chunk brief | per chunk plan | planned |
 | SCN-13.6-02 | SCN-13.6 | per chunk brief | per chunk plan | planned |
 | SCN-13.6-03 | SCN-13.6 | per chunk brief | per chunk plan | planned |
 | SCN-13.6-04 | SCN-13.6 | per chunk brief | per chunk plan | planned |
 | SCN-13.6-05 | SCN-13.6 | per chunk brief | per chunk plan | planned |
+| SCN-13.6-06 | SCN-13.6 | release | release checklist evidence | planned |
 | SCN-13.7-01 | SCN-13.7 | `docs/planning/signoffs.md` | sign-off row | planned |
 | SCN-13.7-02 | SCN-13.7 | this table | every row linked | planned |
+| SCN-13.7-03 | SCN-13.7 | each minor's chunk plan | strict close or stop record | planned |

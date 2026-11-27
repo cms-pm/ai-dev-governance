@@ -112,6 +112,9 @@ plan).
   strict PASS before its text is authored**, which matches the consumer's
   rule that every approved chunk has a strict-PASS plan.
 - Each authored text also needs a strict PASS before its release.
+- **The sign-off on this plan is interim.** It authorises SCN-13.0 and 13.1
+  only. Phase sign-off (SCN-13.7) requires every minor's chunk plan closed at
+  strict, or recorded as stopped.
 
 ### Q8: Execution and publishing
 
@@ -179,4 +182,38 @@ plan).
   - Strict is applied to the pool and to SCN-13.0/13.1/13.7.
   - The minors are outlines. Each gets its own strict-scored chunk plan.
 
-Score #2: pending.
+### Score #2, 2026-11-27 (fresh separate checker, summarised)
+
+- **Checker:** claude-opus-5-5, a fresh subagent that was neither the
+  author nor checker #1. It worked read-only, at `42d59a2`.
+- **Hashes scored:**
+  - pool: `ed9df1f7…f022383c`;
+  - plan: `d5ae8000…639a800a8c`.
+- **Results:**
+  - **(A)** Strict scope (the pool plus SCN-13.0/13.1/13.7): 0.0314
+    ambiguity, mean confidence 4.25. **Strict FAIL, on confidence only.**
+  - **(B)** Outlines (SCN-13.2–13.6), directional: 0.0507 / 4.00. Default
+    PASS.
+  - **(C)** Combined, for information: 0.0376 / 4.17.
+- **F1–F20:** closed or mostly closed. F15 and F18 had residuals, now G1 and
+  G9.
+- **The split:** legitimate only under three conditions. They are now
+  written into the plan as its legitimacy conditions.
+- **New findings P13-G1 to G11, addressed after the score:**
+  - **G1:** the evidence root moves to `88067f2`.
+  - **G2:** the ordering rule now allows local preparation only, with a
+    deviation note.
+  - **G3:** the board scan loop now applies the filter, with a test. This
+    was a real code gap.
+  - **G4:** a context test and the CHANGELOG lines.
+  - **G5:** the -06 rows, and wider evidence cells.
+  - **G6:** the interim sign-off, risk tiers on the outlines, and
+    SCN-13.7-03.
+  - **G7:** the stop trigger includes a worktree failure.
+  - **G8:** the line references, and the pointer amendment step.
+  - **G9:** the final L1 PASS citation.
+  - **G10:** the tally citation.
+  - **G11:** the commit author metadata, which goes to the human as a
+    publishing control.
+
+Score #3: pending.
