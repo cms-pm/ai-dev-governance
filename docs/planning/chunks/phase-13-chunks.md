@@ -16,6 +16,7 @@ stage_produced: plan
   1. The phase sign-off taken on this plan is **interim**. It authorises SCN-13.0 and SCN-13.1 only.
   2. Each minor's chunk plan must close at strict before that minor is implemented, and before SCN-13.7.
   3. The directional score on the outlines, and any combined figure, **authorise nothing**.
+  4. The open uncertainties U-13-1 to U-13-3 carry into each minor's sub-pool and must close there. U-13-2 closes before SCN-13.2's chunk plan is scored.
 
 **Name-scrub (pool Q6).**
 - **The lint.** ADG-bound text passes the consumer's runnable lint, `scripts/name-scrub-lint.sh` in `cms-pm/hephaestus` (the commit is recorded in each brief). It exits 0 when clean and 1 on any hit, and it was proven against a planted violation. Its term list is private to the consumer and is not reproduced here.
@@ -57,9 +58,10 @@ stage_produced: plan
 
 - **Scope: Astaire** (`cms-pm/astaire`, branch `fix/scan-skips-binary-files` from `v0.6.3`).
   - **Scan.** At **both** scan entry points (the pattern-glob loop and the governance-board loop, `_scan_governance_board`), the `ai-dev-governance` collection skips any unreadable file, and any file that holds a NUL byte or fails to decode as UTF-8, logging each skip at INFO. Today the first such file raises `UnicodeDecodeError` and aborts the whole collection scan.
+  - **Test-card refresh.** The per-scan frontmatter refresh (`_read_yaml_frontmatter`, the third read site in a scan) tolerates a registered card that later turns non-UTF-8.
   - **Sync and context.** `src/registry.py` `sync_document` (`:567`) and `_assemble_from_docs` (`:779`) decode lossily, so a registered file that later turns binary no longer crashes sync or context.
   - **Register.** `register_document` (`:182`) stays strict: explicitly registering a binary file is a caller error, and scans now filter such files out. `:692` already guards.
-  - **Tests and release.** Four regression tests (scan, board scan, sync, context), then release v0.6.4.
+  - **Tests and release.** Five regression tests (scan, board scan, card rescan, sync, context), then release v0.6.4.
 - **Scope: ADG** (branch `SCN-13.1`).
   - Re-pin `astaire` to v0.6.4.
   - Set `VERSION` to `1.3.2`.
@@ -70,12 +72,12 @@ stage_produced: plan
   - Tag `v1.3.2`.
 - **Implementation-complexity note** (RELEASE_PROCESS step 9):
   - owner: Astaire's ADG collection and its registry;
-  - about 35 lines;
+  - about 50 lines of source;
   - no new state and no new API;
   - each candidate file is read once more at scan;
   - change amplification, cognitive load and unknown-unknowns are low.
 - **Acceptance IDs.**
-  - SCN-13.1-01: all four regression tests fail before the fix and pass after it.
+  - SCN-13.1-01: all five regression tests fail before the fix and pass after it.
   - SCN-13.1-02: the Astaire suite is green.
   - SCN-13.1-03: `VERSION` reads `1.3.2`; `governance.yaml`, the example manifest and the three fixtures read `v1.3.2`. The `v` prefix is the convention in YAML, and VERSION carries none.
   - SCN-13.1-04: the release evidence bundle has 0 blocking health findings, and `validate_governance.sh` and `validate_astaire_wiring.sh --root .` pass.
@@ -182,7 +184,7 @@ stage_produced: plan
   5. A criterion may declare an external physical-effect predicate with a frozen tolerance band. It is evaluated by an observer outside the maker's write set, counts only once that observer meets its own reliability bar, and is off by default.
 - **Target (retargeted).** A **new** core document, `core/UNATTENDED_PROMOTION.md`, for elements 1–4, plus an **observer contract** (`contracts/physical-observer.schema.json`) for element 5.
   - The L5 fold form names the observer as a contract, which resolves U-13-3 for this minor.
-  - It is a new document because `AUTONOMOUS_DELIVERY_GOVERNANCE.md` explicitly scopes out unattended sufficiency (lines 123–125) and threshold tuning (lines 180–182), each as "a downstream, execution-environment concern", and adding the ladder there would amend its scope.
+  - It is a new document because `AUTONOMOUS_DELIVERY_GOVERNANCE.md` explicitly scopes out "Fully unattended sufficiency" (lines 124–126) and threshold tuning (lines 180–182), each as "a downstream, execution-environment concern", and adding the ladder there would amend its scope.
   - **The breaking-change check must include** a pointer amendment to those two lines, saying the matters are now covered by `core/UNATTENDED_PROMOTION.md`. The check judges whether that is additive.
 - **Evidence.**
   - `H:chunks/phase-S/L4-unattended.md` (§Fold-back form) and `H:chunks/phase-S/L4-closeout-2026-11-21.md` (the unlock);

@@ -216,4 +216,28 @@ plan).
   - **G11:** the commit author metadata, which goes to the human as a
     publishing control.
 
-Score #3: pending.
+### Score #3, 2026-11-27 (fresh separate checker, summarised)
+
+- **Checker:** claude-opus-5-5, a fresh subagent that was none of the author
+  and checkers #1 and #2. It worked read-only, at `0b0c4a9`.
+- **Hashes scored:**
+  - pool: `73c830ac…f94fa3af0`;
+  - plan: `6826426b…cca63e5782748`.
+- **Results:**
+  - **(A)** Strict scope: **0.0131 ambiguity, mean confidence 4.50. Strict
+    PASS,** at the confidence floor.
+  - **(B)** Outlines: 0.0569 / 4.00. Default PASS, directional only, and it
+    authorises nothing.
+- **The legitimacy conditions** are written correctly and carried through
+  consistently.
+- **G1–G11:** closed or mostly closed.
+- **New findings, addressed:**
+  - **H1 (medium):** a real code gap. The test-card frontmatter refresh
+    caught only `OSError`. It is now fixed, with a fifth regression test.
+  - **H2:** the line range is corrected, and the text is quoted.
+  - **H3:** the TO-DO is updated.
+  - **H4:** the traceability cell is updated.
+  - **H5:** U-13-x carries into each sub-pool (legitimacy condition 4).
+  - **H6:** `.claude/` and `agent-sessions/` stay out of the Astaire commit.
+- **SCN-13.0-06 is met.** SCN-13.1-01 and -02 close on the green-after
+  suite run.

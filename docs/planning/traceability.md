@@ -168,7 +168,7 @@ per `governance.yaml` (SCN-1.1).
 | SCN-13.0-05 | SCN-13.0 | Astaire projection | `astaire query --tag phase=13` | pending |
 | SCN-13.0-06 | SCN-13.0 | pool §Ambiguity | separate-checker strict score | pending |
 | SCN-13.1-01 | SCN-13.1 | cms-pm/astaire `tests/test_collections.py`, `tests/test_registry.py` | red-before / green-after run | pending |
-| SCN-13.1-02 | SCN-13.1 | cms-pm/astaire `src/collections/ai_dev_governance.py` | `uv run pytest` | pending |
+| SCN-13.1-02 | SCN-13.1 | cms-pm/astaire `src/collections/ai_dev_governance.py`, `src/registry.py` | `uv run pytest` | pending |
 | SCN-13.1-03 | SCN-13.1 | `VERSION`, `governance.yaml`, `contracts/governance-manifest.example.yaml`, `validation/fixtures/{mvp,prototype,production}/governance.yaml` | diff | pending |
 | SCN-13.1-04 | SCN-13.1 | `docs/releases/v1.3.2/` | release evidence | pending |
 | SCN-13.1-05 | SCN-13.1 | consumer re-pin | consumer `astaire scan` log | pending |

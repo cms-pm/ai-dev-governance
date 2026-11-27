@@ -14,11 +14,12 @@ Linked to: `docs/planning/chunks/phase-13-chunks.md`,
 - [x] Traceability rows and pending sign-off row
 - [x] Astaire scan and lint (0 errors after `lint --fix` regenerated a stale L0)
 - [x] Score #1: default PASS, strict FAIL (P13-F1..F20 addressed)
-- [ ] Score #2: strict on the pool and on SCN-13.0/13.1/13.7
+- [x] Score #2: (A) 0.0314 / 4.25, strict FAIL on confidence (G1..G11 addressed)
+- [x] Score #3: (A) 0.0131 / 4.50, **strict PASS**; (B) default PASS, directional (H1..H6 addressed)
 
 ## SCN-13.1: Astaire v0.6.4 and ADG v1.3.2
-- [x] Regression test fails before the fix (the `UnicodeDecodeError` is reproduced)
-- [ ] Fix in place; Astaire suite green
+- [x] All five regression tests fail before the fix (measured with `src/` stashed)
+- [ ] Fix in place; full Astaire suite green after the fix
 - [ ] Astaire v0.6.4 tagged locally
 - [ ] ADG re-pin, VERSION, governance.yaml, CHANGELOG and matrix
 - [ ] Release evidence; tag v1.3.2 locally
