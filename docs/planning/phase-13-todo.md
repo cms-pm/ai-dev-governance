@@ -19,11 +19,16 @@ Linked to: `docs/planning/chunks/phase-13-chunks.md`,
 
 ## SCN-13.1: Astaire v0.6.4 and ADG v1.3.2
 - [x] All five regression tests fail before the fix (measured with `src/` stashed)
-- [ ] Fix in place; full Astaire suite green after the fix
-- [ ] Astaire v0.6.4 tagged locally
-- [ ] ADG re-pin, VERSION, governance.yaml, CHANGELOG and matrix
-- [ ] Release evidence; tag v1.3.2 locally
-- [ ] Consumer re-pin and scan verified
+- [x] Fix in place; full Astaire suite green after the fix (485 passed)
+- [x] Astaire v0.6.4 committed (`4e0a93e`) and tagged locally; gitleaks clean
+- [x] ADG re-pin, VERSION, governance.yaml, example manifest, three fixtures, CHANGELOG and matrix
+- [x] Release evidence (validate_governance and wiring pass; lint 0 errors). Release-candidate commit on `SCN-13.1`; **the tag is cut on `main` after the PR merges** (ADG squash-merges release PRs)
+- [x] Consumer verified in place against the candidate, with the committed pin unchanged and restored afterwards:
+  - `validate_bootstrap.sh` exit 0, 34 PASS, with governanceVersion previewed at v1.3.2;
+  - suite: 1068 passed;
+  - `astaire scan` completes, skipping only the bench photo;
+  - lint: 0 errors.
+- [ ] Consumer real re-pin to the released `v1.3.2` tag (after release)
 - [ ] Pushes confirmed by the human, then GitHub Releases
 
 ## SCN-13.2–13.6: the five minors (planned, not started)
