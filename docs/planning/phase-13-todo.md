@@ -35,4 +35,5 @@ Linked to: `docs/planning/chunks/phase-13-chunks.md`,
 - [ ] U-13-2 tier and board decision by the human, before SCN-13.2
 
 ## SCN-13.7: Phase sign-off
+- [x] Interim sign-off (SCN-13.0 and 13.1 only), by the human on 2026-12-03
 - [ ] Human sign-off row
