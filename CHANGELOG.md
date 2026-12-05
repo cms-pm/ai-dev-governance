@@ -4,6 +4,23 @@ All notable changes to this governance repository are documented in this file.
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-11-27
+
+### Scope
+Patch (SCN-13.1, Phase 13). Bumps the bundled Astaire so a collection scan
+tolerates binary or non-UTF-8 files under scanned planning paths. No change
+to `core/` doctrine, contracts or the manifest schema.
+
+### Changed
+- Bumped the bundled Astaire submodule from `v0.6.3` (`e6a7737`) to
+  `v0.6.4` (`4e0a93e`): the `ai-dev-governance` collection scan skips unreadable, binary
+  or non-UTF-8 files (logged at INFO) instead of aborting on the first one,
+  and `sync`/context assembly decode registered files lossily, so a file
+  that later turns binary no longer crashes them. A consumer with a
+  committed photo in its planning tree could not scan at all before this.
+- `VERSION`, this repository's `governance.yaml`, the example manifest and
+  the three validation fixtures now carry `v1.3.2`.
+
 ## [1.3.1] - 2026-10-07
 
 ### Scope
